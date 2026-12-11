@@ -165,25 +165,16 @@ After you sign in, ask in your own words. For example:
 ## Sources
 
 The pages the skills' facts come from, read on 23 October 2026. They are for you
-to read; the plugin does not fetch them.
+to read; the plugin does not fetch them. LinkedIn's pages are answers in
+LinkedIn Marketing Solutions Help, named here by their answer numbers.
 
-- Campaign plan and copy (`linkedin-ads-plan`):
-  https://www.linkedin.com/help/lms/answer/a424570,
-  https://www.linkedin.com/help/lms/answer/a417950,
-  https://www.linkedin.com/help/lms/answer/a426534 and
-  https://www.linkedin.com/help/lms/answer/a423364
-- Insight Tag check (`linkedin-ads-tracking`):
-  https://www.linkedin.com/help/lms/answer/a418880,
-  https://www.linkedin.com/help/lms/answer/a416960,
-  https://www.linkedin.com/help/lms/answer/a488323,
-  https://www.linkedin.com/help/lms/answer/a425606,
-  https://www.linkedin.com/help/lms/answer/a417886,
-  https://www.linkedin.com/help/lms/answer/a1437736,
-  https://www.linkedin.com/help/lms/answer/a425696 and
-  https://www.linkedin.com/help/lms/answer/a489169
-- LinkedIn traffic in Google Analytics (`linkedin-ads-traffic`):
-  https://www.linkedin.com/help/lms/answer/a5968064,
-  https://support.google.com/analytics/answer/9756891 and
+- Campaign plan and copy (`linkedin-ads-plan`): LinkedIn answers a424570,
+  a417950, a426534 and a423364.
+- Insight Tag check (`linkedin-ads-tracking`): LinkedIn answers a418880,
+  a416960, a488323, a425606, a417886, a1437736, a425696 and a489169.
+- LinkedIn traffic in Google Analytics (`linkedin-ads-traffic`): LinkedIn answer
+  a5968064, Google's default channel groups at
+  https://support.google.com/analytics/answer/9756891 and the Data API schema at
   https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema
 
 ## Support
