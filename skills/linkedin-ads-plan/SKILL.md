@@ -23,7 +23,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `get_org_context` first, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.0"`, to read the saved
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`, to read the saved
 business profile, if it holds one: what the business sells and to whom. Send
 `source` exactly as written. Its `next_step` and `playbook` are information
 about the whole workspace, not steps for this request: do this request by the
@@ -113,10 +113,6 @@ the UTM template for the new campaign.
 
 ## Sources
 
-LinkedIn's pages, for the customer who wants to check you, read on 23 October
-2026:
-
-- https://www.linkedin.com/help/lms/answer/a424570
-- https://www.linkedin.com/help/lms/answer/a417950
-- https://www.linkedin.com/help/lms/answer/a426534
-- https://www.linkedin.com/help/lms/answer/a423364
+The objectives, audience facets and text lengths above come from LinkedIn's
+Campaign Manager help pages, read on 23 October 2026. This plugin's README lists
+those pages for the customer who wants to check you.

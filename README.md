@@ -107,8 +107,8 @@ Disconnecting LinkedIn on your AdCopilot dashboard deletes your LinkedIn sign-in
 LinkedIn results go to the AI assistant you chose, which is made by a separate company: its terms and your settings there decide how long it keeps them and whether it trains on them.
 AdCopilot is AI-powered: what your AI assistant says from LinkedIn results is AI-generated and may be wrong, so check it before you act on it. AdCopilot does not train AI models on LinkedIn data. Report a harmful or wrong answer to support@adcopilot.cloud.
 
-Three of the skills end with lists of pages you can open to check an answer: LinkedIn's help pages at www.linkedin.com, and Google's at support.google.com and developers.google.com.
-They are links for you to read.
+Three of the skills say where their facts come from: LinkedIn's and Google's help pages, named in words.
+The pages are listed under Sources below, for you to read.
 The plugin does not fetch them and sends nothing to them.
 
 Privacy policy: https://adcopilot.cloud/privacy.
@@ -162,6 +162,21 @@ After you sign in, ask in your own words. For example:
 - Send a LinkedIn result to another tool, such as a spreadsheet export.
 - Invent a number. The numbers are the tool's, or yours, or worked out from yours.
 
+## Sources
+
+The pages the skills' facts come from, read on 23 October 2026. They are for you
+to read; the plugin does not fetch them. LinkedIn's pages are answers in
+LinkedIn Marketing Solutions Help, named here by their answer numbers.
+
+- Campaign plan and copy (`linkedin-ads-plan`): LinkedIn answers a424570,
+  a417950, a426534 and a423364.
+- Insight Tag check (`linkedin-ads-tracking`): LinkedIn answers a418880,
+  a416960, a488323, a425606, a417886, a1437736, a425696 and a489169.
+- LinkedIn traffic in Google Analytics (`linkedin-ads-traffic`): LinkedIn answer
+  a5968064, Google's default channel groups at
+  https://support.google.com/analytics/answer/9756891 and the Data API schema at
+  https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema
+
 ## Support
 
 Open an issue at https://github.com/AtromxIntelligence/adcopilot-linkedin-ads-plugin/issues
@@ -170,6 +185,11 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
+
+**0.2.1 (2026-12-11)**
+Text only, and nothing you use changes. The skills and commands now name web
+pages, sign-in steps and the plugin's own commands in words, and the pages the
+skills' facts come from are listed under Sources on this page.
 
 **0.2.0 (2026-11-25, written against AdCopilot v2.46.45, live since 2026-11-25)**
 The LinkedIn connector, `li`, beside `adcopilot`: this plugin now reads, audits

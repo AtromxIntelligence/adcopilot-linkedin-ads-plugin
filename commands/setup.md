@@ -11,7 +11,7 @@ This plugin has two connectors, and each has its own sign-in: `adcopilot` for
 Google Tag Manager and Google Analytics, and `li` for your LinkedIn ad accounts.
 
 Then call `get_org_context` with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.0"`, before any other tool of
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`, before any other tool of
 the `adcopilot` connector, and `linkedin_get_context` with the same `source`,
 before any other tool of the `li` connector. Send `source` exactly as written.
 This plugin schedules nothing. In a run started by a scheduled task with nobody
@@ -28,7 +28,7 @@ Report, from what the servers return and nothing from memory:
   connected or not. For one that is not, say what connecting it unlocks, in the
   words of its `unlocks` field, and give the connect link `get_org_context`
   returns, never a link from memory. Google products are connected inside
-  AdCopilot at https://app.adcopilot.cloud, not in the AI client. A connector that
+  AdCopilot, on its dashboard, not in the AI client. A connector that
   answers but reports nothing connected is the connector working, not a fault. A
   product it reports as `needs_readd` is connected but this connector cannot reach
   it: say the connector must be removed and added again in their AI client.
@@ -45,15 +45,15 @@ one for `li`:
 - **Cursor.** Sign in to each of the two servers, `adcopilot` and `li`, from
   Cursor's list of MCP servers.
 - **Claude Code.** If your own instructions say you are Claude Code, this is
-  Claude Code. The customer runs `/mcp` and signs in to `adcopilot`, then to the
-  entry the plugin brings for LinkedIn, which Claude Code shows as
-  `plugin:adcopilot-linkedin-ads:li`. If `/mcp` lists `adcopilot` under another
-  AdCopilot plugin, that is the same connector, and the sign-in belongs to that
-  entry. A copy of either entry that was added by hand hides the plugin's own
-  entry: remove the copy and sign in to the plugin's entry.
-- **Claude on the web, Cowork and the desktop app.** There is no `/mcp` there.
-  Open this plugin in the plugin list, then its Connectors tab, and connect
-  `adcopilot`, then connect `li`.
+  Claude Code. The customer opens Claude Code's list of MCP servers and signs in
+  to `adcopilot`, then to the entry the plugin brings for LinkedIn, which Claude
+  Code shows as `li` under this plugin's name. If that list shows
+  `adcopilot` under another AdCopilot plugin, that is the same connector, and the
+  sign-in belongs to that entry. A copy of either entry that was added by hand
+  hides the plugin's own entry: remove the copy and sign in to the plugin's entry.
+- **Claude on the web, Cowork and the desktop app.** There is no list of MCP
+  servers there. Open this plugin in the plugin list, then its Connectors tab,
+  and connect `adcopilot`, then connect `li`.
 
 If you cannot tell which of these they use, ask them before you give a step.
 
@@ -64,14 +64,14 @@ The LinkedIn login itself is connected in AdCopilot, which the `linkedin-connect
 skill walks through.
 
 There is one `adcopilot` connector and one AdCopilot account whichever AdCopilot
-plugins are added. In Claude Code, `/mcp` lists it once, under whichever
-AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude
-asks for a sign-in again after an AdCopilot plugin was added or removed, run
-`/mcp` and sign in once.
+plugins are added. In Claude Code, the list of MCP servers shows it once, under
+whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry.
+If Claude asks for a sign-in again after an AdCopilot plugin was added or
+removed, the customer opens that list and signs in once.
 
-End with the one next step that fits: `/adcopilot-linkedin-ads:review` to review
-the LinkedIn ad accounts when LinkedIn is ready, `/adcopilot-linkedin-ads:check`
-for the Insight Tag when Tag Manager is connected, or
-`/adcopilot-linkedin-ads:plan` to plan a campaign and draft its ads.
+End with the one next step that fits: this plugin's `review` command to review
+the LinkedIn ad accounts when LinkedIn is ready, its `check` command for the
+Insight Tag when Tag Manager is connected, or its `plan` command to plan a
+campaign and draft its ads.
 
-If `linkedin_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the LinkedIn sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe a LinkedIn account you did not read.
+If `linkedin_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and report what it returns. If it cannot be called, the LinkedIn sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe a LinkedIn account you did not read.
