@@ -11,4 +11,4 @@ Offer the `linkedin-audit` skill when the customer wants a scored audit, and the
 `linkedin-ads-traffic` skill when they want LinkedIn traffic in Google Analytics
 (GA4), as a separate report never compared with LinkedIn's figures.
 
-If `linkedin_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the LinkedIn sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe a LinkedIn account you did not read.
+If `linkedin_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and report what it returns. If it cannot be called, the LinkedIn sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe a LinkedIn account you did not read.
