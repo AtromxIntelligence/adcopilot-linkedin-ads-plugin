@@ -2,7 +2,15 @@
 .DS_Store
 Thumbs.db
 
-# Output of local checks, never part of the plugin
+# Local client state — never part of the plugin
+*.local.json
+
+# Local evaluation output — never part of the plugin
 evals/results/
+
+# Python's compiled files, written by a local test run — never part of the
+# plugin. A plugin install copies the repository, and a .pyc records the path
+# of the machine it was compiled on.
 __pycache__/
+*.pyc
 *.py[cod]
