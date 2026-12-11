@@ -186,6 +186,11 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.2.2 (2026-12-11)**
+Text only, and nothing you use changes. The campaign plan, Insight Tag and
+Analytics traffic skills now name LinkedIn's and Google's help pages themselves,
+where they say where their facts come from.
+
 **0.2.1 (2026-12-11)**
 Text only, and nothing you use changes. The skills and commands now name web
 pages, sign-in steps and the plugin's own commands in words, and the pages the

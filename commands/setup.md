@@ -11,7 +11,7 @@ This plugin has two connectors, and each has its own sign-in: `adcopilot` for
 Google Tag Manager and Google Analytics, and `li` for your LinkedIn ad accounts.
 
 Then call `get_org_context` with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`, before any other tool of
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`, before any other tool of
 the `adcopilot` connector, and `linkedin_get_context` with the same `source`,
 before any other tool of the `li` connector. Send `source` exactly as written.
 This plugin schedules nothing. In a run started by a scheduled task with nobody

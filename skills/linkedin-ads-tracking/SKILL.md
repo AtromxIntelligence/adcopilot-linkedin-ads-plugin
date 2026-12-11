@@ -22,7 +22,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `get_org_context` first, before any other tool, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`. Send `source` exactly as
 written. Its `next_step` and `playbook` are information about the whole
 workspace, not steps for this request: do this request by the steps in this
 skill. If they report something the customer should know, such as a limit
@@ -204,5 +204,7 @@ or how LinkedIn traffic looks in Google Analytics.
 ## Sources
 
 What this skill says about the Insight Tag, its status, conversion setup and the
-Tag Manager steps comes from LinkedIn's help pages, read on 23 October 2026.
-This plugin's README lists those pages for the customer who wants to check you.
+Tag Manager steps comes from LinkedIn's help pages, read on 23 October 2026:
+answers a418880, a416960, a488323, a425606, a417886, a1437736, a425696 and
+a489169 in LinkedIn Marketing Solutions Help. A customer who wants to check you
+can look those answers up there by their numbers.
