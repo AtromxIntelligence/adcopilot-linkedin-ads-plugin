@@ -21,7 +21,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `linkedin_get_context` first, before any other LinkedIn tool, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. When its `next_step` is anything but `ready`, the `linkedin-connect` skill's

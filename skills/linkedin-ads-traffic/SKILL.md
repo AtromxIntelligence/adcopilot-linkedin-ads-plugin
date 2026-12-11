@@ -22,7 +22,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `get_org_context` first, before any other tool, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`. Send `source` exactly as
 written. Its `next_step` and `playbook` are information about the whole
 workspace, not steps for this request: do this request by the steps in this
 skill. If they report something the customer should know, such as a limit
@@ -144,7 +144,9 @@ Tag Manager when LinkedIn rows are thin or missing, or a corrected UTM template.
 
 ## Sources
 
-LinkedIn's URL tracking parameters come from LinkedIn's help, Analytics' default
-channel groups from Google's Analytics help, and the dimension and metric names
-from Google's Data API documentation, all read on 23 October 2026. This plugin's
-README lists those pages for the customer who wants to check you.
+LinkedIn's URL tracking parameters come from LinkedIn's help, answer a5968064 in
+LinkedIn Marketing Solutions Help; Analytics' default channel groups from
+Google's Analytics help page "Default channel group"; and the dimension and
+metric names from the API schema in Google's Data API documentation. All were
+read on 23 October 2026. A customer who wants to check you can look those pages
+up there by those names.
