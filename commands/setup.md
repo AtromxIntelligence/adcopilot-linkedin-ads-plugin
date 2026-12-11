@@ -47,7 +47,7 @@ one for `li`:
 - **Claude Code.** If your own instructions say you are Claude Code, this is
   Claude Code. The customer opens Claude Code's list of MCP servers and signs in
   to `adcopilot`, then to the entry the plugin brings for LinkedIn, which Claude
-  Code shows as `plugin:adcopilot-linkedin-ads:li`. If that list shows
+  Code shows as `li` under this plugin's name. If that list shows
   `adcopilot` under another AdCopilot plugin, that is the same connector, and the
   sign-in belongs to that entry. A copy of either entry that was added by hand
   hides the plugin's own entry: remove the copy and sign in to the plugin's entry.

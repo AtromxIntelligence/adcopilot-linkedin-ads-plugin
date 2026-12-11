@@ -5,7 +5,7 @@ description: Review your connected LinkedIn ad accounts with LinkedIn's own figu
 Follow the `linkedin-review` skill.
 
 If the customer typed something after the command, use it to choose the ad
-account, the campaign or the dates, and do not ask for it again: $ARGUMENTS
+account, the campaign or the dates, and do not ask for it again.
 
 Offer the `linkedin-audit` skill when the customer wants a scored audit, and the
 `linkedin-ads-traffic` skill when they want LinkedIn traffic in Google Analytics
