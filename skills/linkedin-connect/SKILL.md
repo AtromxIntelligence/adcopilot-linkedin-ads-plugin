@@ -49,10 +49,12 @@ never rewrite, shorten or add to a link or a sentence it gives you.
 - `upgrade_plan`: pass on `plan_line` exactly as sent, word for word, and add
   nothing of your own: no price, no plan name, no rule.
 - `switch_on_accounts`: LinkedIn is connected, but no ad account is switched on
-  yet. The workspace owner switches ad accounts on in AdCopilot. When the answer
-  has `accounts_url`, give it exactly as sent; otherwise say that they switch
-  them on from the AdCopilot dashboard. Say which accounts `accounts` lists, by
-  name.
+  yet. When LinkedIn is connected, its new active ad accounts switch on by
+  themselves, up to the room the plan leaves. The owner or a member of the
+  workspace can switch on, in AdCopilot, the accounts their own LinkedIn login
+  reaches, while the plan has room. When the answer has `accounts_url`, give it
+  exactly as sent; otherwise say that they switch them on from the AdCopilot
+  dashboard. Say which accounts `accounts` lists, by name.
 - `suspended`: pass on `suspended_line` exactly as sent, and no more.
 - `not_available`: when `ai_hold` is true, pass on `ai_hold_line` exactly as sent.
   Otherwise say that LinkedIn is not available for this workspace, and no more.

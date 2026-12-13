@@ -56,9 +56,11 @@ connector's own answer says what your workspace's plan includes.
 
 ## Install
 
-Two connectors, two sign-ins: `adcopilot`, for Google Tag Manager and Google
-Analytics, and `li`, for your LinkedIn ad accounts. Then connect your Google
-products and your LinkedIn login once, in AdCopilot at
+Two connectors, two sign-ins. Sign in to `li` first: it is the connector for
+your LinkedIn ad accounts. Sign in to `adcopilot`, for Google Tag Manager and
+Google Analytics, only if you also want the Insight Tag check in Tag Manager or
+LinkedIn traffic in Google Analytics. Then connect your LinkedIn login once, and
+your Google products if you use them, in AdCopilot at
 https://app.adcopilot.cloud, not in your AI client.
 
 ### Claude Code
@@ -67,21 +69,24 @@ https://app.adcopilot.cloud, not in your AI client.
    `/plugin marketplace add AtromxIntelligence/adcopilot-linkedin-ads-plugin`
 2. Install the plugin:
    `/plugin install adcopilot-linkedin-ads@adcopilot-linkedin-ads-plugin`
-3. Run `/mcp`, sign in to the AdCopilot connector, then to
-   `plugin:adcopilot-linkedin-ads:li`.
+3. Run `/mcp` and sign in to `plugin:adcopilot-linkedin-ads:li`. Sign in to the
+   AdCopilot connector too only if you also want the Insight Tag check in Tag
+   Manager or LinkedIn traffic in Google Analytics.
 
 ### Claude on the web and the Claude desktop app
 
 1. Go to **Customize**, then **Plugins**, search for AdCopilot for LinkedIn Ads
    and click **Add**.
-2. Open the plugin, open its **Connectors** tab, click **Connect** beside
-   `adcopilot` and sign in, then do the same beside `li`.
+2. Open the plugin, open its **Connectors** tab, click **Connect** beside `li`
+   and sign in. Do the same beside `adcopilot` only if you also want the Insight
+   Tag check in Tag Manager or LinkedIn traffic in Google Analytics.
 
 ### Cowork
 
 The same steps as on the web: **Customize**, **Plugins**, add AdCopilot for
-LinkedIn Ads, then its **Connectors** tab, **Connect** `adcopilot` and `li`, and
-sign in to each.
+LinkedIn Ads, then its **Connectors** tab, **Connect** `li` and sign in. Connect
+`adcopilot` too only if you also want the Insight Tag check in Tag Manager or
+LinkedIn traffic in Google Analytics.
 
 The plugin registers both connectors for you, so there is no need to add a
 connector by hand. Then run the setup command, `/adcopilot-linkedin-ads:setup`, to
