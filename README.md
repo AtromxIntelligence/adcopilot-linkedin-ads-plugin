@@ -196,6 +196,14 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.2.3 (2026-12-18)**
+Text only. Sign in to `li` first: this README, the `setup` command and the
+skills put the LinkedIn connector first, and the `adcopilot` sign-in only for
+the Insight Tag check in Tag Manager or LinkedIn traffic in Google Analytics.
+The plan skill calls `linkedin_get_context` first, and the Google skills say
+they need the `adcopilot` sign-in. The listing no longer carries the older
+approval wording. What the connectors do is unchanged.
+
 **0.2.2 (2026-12-11)**
 Text only, and nothing you use changes. The campaign plan, Insight Tag and
 Analytics traffic skills now name LinkedIn's and Google's help pages themselves,

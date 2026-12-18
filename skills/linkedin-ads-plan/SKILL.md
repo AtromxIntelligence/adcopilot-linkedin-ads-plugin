@@ -23,7 +23,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `linkedin_get_context` first, before any other tool, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`. This plan reads no
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.3"`. This plan reads no
 LinkedIn data, so carry on whatever it says, and also when it cannot be called.
 Then, if `get_org_context` can be called, call it with the same `source`, to read
 the saved business profile, if it holds one: what the business sells and to
