@@ -1,5 +1,5 @@
 ---
-description: Check both AdCopilot sign-ins, the one for Google Tag Manager and Analytics and the one for your LinkedIn ad accounts, say which are connected and how to sign in to each, and say what this plugin does today.
+description: Check both AdCopilot sign-ins, the one for your LinkedIn ad accounts first and the optional one for Google Tag Manager and Analytics, say which are connected and how to sign in to each, and say what this plugin does today.
 ---
 
 In your first answer in this conversation, say this once, as written, before
@@ -7,13 +7,16 @@ anything else:
 
 > Today this plugin reads the LinkedIn ad accounts you connect (campaign groups, campaigns, ads' names, status and review, conversion rules, the Insight Tag and their results), audits them and analyses their results, checks your LinkedIn Insight Tag in Google Tag Manager, reports LinkedIn traffic and key events in Google Analytics (GA4), finds UTM mistakes, guides conversion setup, plans B2B campaigns, drafts Sponsored Content copy and does the budget pacing math. It changes nothing in your LinkedIn ad accounts.
 
-This plugin has two connectors, and each has its own sign-in: `adcopilot` for
-Google Tag Manager and Google Analytics, and `li` for your LinkedIn ad accounts.
+This plugin has two connectors, and each has its own sign-in: `li` for your
+LinkedIn ad accounts, and `adcopilot` for Google Tag Manager and Google
+Analytics. `li` comes first. `adcopilot` is optional: the customer needs it only
+if they also want the Insight Tag check in Tag Manager or LinkedIn traffic in
+Google Analytics.
 
-Then call `get_org_context` with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`, before any other tool of
-the `adcopilot` connector, and `linkedin_get_context` with the same `source`,
-before any other tool of the `li` connector. Send `source` exactly as written.
+Then call `linkedin_get_context` with
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.3"`, before any other tool of
+the `li` connector, and `get_org_context` with the same `source`, before any
+other tool of the `adcopilot` connector. Send `source` exactly as written.
 This plugin schedules nothing. In a run started by a scheduled task with nobody
 there to answer, send `source: "claude-scheduled"` instead and change nothing.
 
@@ -24,6 +27,11 @@ after your answer.
 
 Report, from what the servers return and nothing from memory:
 
+- **LinkedIn**, from `linkedin_get_context`: its `next_step` is information about
+  the LinkedIn connection, and the steps for each value are the `linkedin-connect`
+  skill's own. Give `connect_url` and `plan_line` exactly as the server sent
+  them, and the `reconnect_reason` when it sends one. Whether this workspace's plan
+  includes LinkedIn is what `plan_line` says, never what you remember.
 - **Google Tag Manager** and **Google Analytics 4**, from `get_org_context`:
   connected or not. For one that is not, say what connecting it unlocks, in the
   words of its `unlocks` field, and give the connect link `get_org_context`
@@ -32,28 +40,26 @@ Report, from what the servers return and nothing from memory:
   answers but reports nothing connected is the connector working, not a fault. A
   product it reports as `needs_readd` is connected but this connector cannot reach
   it: say the connector must be removed and added again in their AI client.
-- **LinkedIn**, from `linkedin_get_context`: its `next_step` is information about
-  the LinkedIn connection, and the steps for each value are the `linkedin-connect`
-  skill's own. Give `connect_url` and `plan_line` exactly as the server sent
-  them, and the `reconnect_reason` when it sends one. Whether this workspace's plan
-  includes LinkedIn is what `plan_line` says, never what you remember.
+  When `adcopilot` is not signed in, say it is optional and what it adds.
 
 If a connector does not answer, or asks the customer to sign in, work out where
-they are before you say a step. There are two sign-ins, one for `adcopilot` and
-one for `li`:
+they are before you say a step. There are two sign-ins, one for `li` and one for
+`adcopilot`. Give the `li` step first, and the `adcopilot` step only as optional,
+for the Insight Tag check in Tag Manager or LinkedIn traffic in Google Analytics:
 
-- **Cursor.** Sign in to each of the two servers, `adcopilot` and `li`, from
-  Cursor's list of MCP servers.
+- **Cursor.** Sign in to `li` from Cursor's list of MCP servers, then to
+  `adcopilot` there only if they want it.
 - **Claude Code.** If your own instructions say you are Claude Code, this is
   Claude Code. The customer opens Claude Code's list of MCP servers and signs in
-  to `adcopilot`, then to the entry the plugin brings for LinkedIn, which Claude
-  Code shows as `li` under this plugin's name. If that list shows
-  `adcopilot` under another AdCopilot plugin, that is the same connector, and the
-  sign-in belongs to that entry. A copy of either entry that was added by hand
-  hides the plugin's own entry: remove the copy and sign in to the plugin's entry.
+  first to the entry the plugin brings for LinkedIn, which Claude Code shows as
+  `li` under this plugin's name, then to `adcopilot` only if they want it. If
+  that list shows `adcopilot` under another AdCopilot plugin, that is the same
+  connector, and the sign-in belongs to that entry. A copy of either entry that
+  was added by hand hides the plugin's own entry: remove the copy and sign in to
+  the plugin's entry.
 - **Claude on the web, Cowork and the desktop app.** There is no list of MCP
   servers there. Open this plugin in the plugin list, then its Connectors tab,
-  and connect `adcopilot`, then connect `li`.
+  and connect `li`, then `adcopilot` only if they want it.
 
 If you cannot tell which of these they use, ask them before you give a step.
 

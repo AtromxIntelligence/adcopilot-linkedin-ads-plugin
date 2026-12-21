@@ -22,13 +22,16 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `get_org_context` first, before any other tool, with
-`source: "claude-plugin/adcopilot-linkedin-ads/0.2.2"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-linkedin-ads/0.2.3"`. Send `source` exactly as
 written. Its `next_step` and `playbook` are information about the whole
 workspace, not steps for this request: do this request by the steps in this
 skill. If they report something the customer should know, such as a limit
 reached, say it in a sentence after your answer. This plugin schedules nothing.
 In a run started by a scheduled task with nobody there to answer, send
-`source: "claude-scheduled"` instead and change nothing.
+`source: "claude-scheduled"` instead and change nothing. This report reads
+Google Analytics 4, so it needs the `adcopilot` sign-in. If `get_org_context` cannot
+be called, that sign-in is not done: say so plainly, give the sign-in steps for
+the client in use (the `setup` command lists them), and stop.
 
 If Google Analytics is not connected, say what connecting it unlocks, in the
 words of its `unlocks` field, and give the connect link `get_org_context`

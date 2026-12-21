@@ -28,9 +28,10 @@ The plugin is MIT licensed. The two connectors it brings, `adcopilot` and `li`, 
 - **Analyses their results**: two periods compared, results over time, results by
   placement, serving location, device or objective, and conversions by conversion
   rule and campaign.
-- **Checks your LinkedIn Insight Tag in Google Tag Manager** and stages a tag or a
-  thank-you-page trigger for you to publish, only on your yes. The change lands in
-  a workspace named AdCopilot in Tag Manager and is never published for you.
+- **Checks your LinkedIn Insight Tag in Google Tag Manager** and proposes a tag or
+  a thank-you-page trigger first, then stages it for you to publish. The change
+  lands in a workspace named AdCopilot in Tag Manager and is never published for
+  you.
 - **Reports LinkedIn traffic and key events in Google Analytics (GA4)** by source,
   medium and campaign, finds UTM mistakes and writes a UTM template.
 - **Guides conversion setup** in LinkedIn Campaign Manager, from LinkedIn's own
@@ -55,9 +56,11 @@ connector's own answer says what your workspace's plan includes.
 
 ## Install
 
-Two connectors, two sign-ins: `adcopilot`, for Google Tag Manager and Google
-Analytics, and `li`, for your LinkedIn ad accounts. Then connect your Google
-products and your LinkedIn login once, in AdCopilot at
+Two connectors, two sign-ins. Sign in to `li` first: it is the connector for
+your LinkedIn ad accounts. Sign in to `adcopilot`, for Google Tag Manager and
+Google Analytics, only if you also want the Insight Tag check in Tag Manager or
+LinkedIn traffic in Google Analytics. Then connect your LinkedIn login once, and
+your Google products if you use them, in AdCopilot at
 https://app.adcopilot.cloud, not in your AI client.
 
 ### Claude Code
@@ -66,21 +69,24 @@ https://app.adcopilot.cloud, not in your AI client.
    `/plugin marketplace add AtromxIntelligence/adcopilot-linkedin-ads-plugin`
 2. Install the plugin:
    `/plugin install adcopilot-linkedin-ads@adcopilot-linkedin-ads-plugin`
-3. Run `/mcp`, sign in to the AdCopilot connector, then to
-   `plugin:adcopilot-linkedin-ads:li`.
+3. Run `/mcp` and sign in to `plugin:adcopilot-linkedin-ads:li`. Sign in to the
+   AdCopilot connector too only if you also want the Insight Tag check in Tag
+   Manager or LinkedIn traffic in Google Analytics.
 
 ### Claude on the web and the Claude desktop app
 
 1. Go to **Customize**, then **Plugins**, search for AdCopilot for LinkedIn Ads
    and click **Add**.
-2. Open the plugin, open its **Connectors** tab, click **Connect** beside
-   `adcopilot` and sign in, then do the same beside `li`.
+2. Open the plugin, open its **Connectors** tab, click **Connect** beside `li`
+   and sign in. Do the same beside `adcopilot` only if you also want the Insight
+   Tag check in Tag Manager or LinkedIn traffic in Google Analytics.
 
 ### Cowork
 
 The same steps as on the web: **Customize**, **Plugins**, add AdCopilot for
-LinkedIn Ads, then its **Connectors** tab, **Connect** `adcopilot` and `li`, and
-sign in to each.
+LinkedIn Ads, then its **Connectors** tab, **Connect** `li` and sign in. Connect
+`adcopilot` too only if you also want the Insight Tag check in Tag Manager or
+LinkedIn traffic in Google Analytics.
 
 The plugin registers both connectors for you, so there is no need to add a
 connector by hand. Then run the setup command, `/adcopilot-linkedin-ads:setup`, to
@@ -88,7 +94,7 @@ see what is connected.
 
 ## Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add.
+There is one `adcopilot` connector and one AdCopilot account, whichever AdCopilot plugins you add.
 Every AdCopilot plugin points at the same address, so your AI client treats them as one connector.
 In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry.
 If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
@@ -97,7 +103,7 @@ The `li` connector belongs to this plugin and has its own sign-in.
 ## Data
 
 The plugin is instructions only: it runs no code and sends nothing anywhere itself.
-The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+The AdCopilot connector at mcp.adcopilot.cloud reads and writes your Google products through Google's APIs with your Google sign-in, and proposes each change first.
 The LinkedIn connector at mcp.adcopilot.cloud/linkedin/mcp reads your LinkedIn ad accounts through LinkedIn's API with your LinkedIn sign-in, each time you or your AI assistant asks.
 On its own, every 6 days, it checks which ad accounts your login still holds a role on.
 AdCopilot keeps your LinkedIn sign-in and the ad accounts it reaches, with your role on each, all encrypted, and a 180-day log of which tool ran on which account, with no campaign data.
@@ -158,9 +164,13 @@ After you sign in, ask in your own words. For example:
 - Change, pause, switch on or delete anything in your LinkedIn ad accounts.
 - Publish or delete anything in Tag Manager, or delete anything in Analytics.
   Tag Manager changes are staged for you to publish.
-- Change anything without your yes, to that change, in that conversation.
 - Send a LinkedIn result to another tool, such as a spreadsheet export.
 - Invent a number. The numbers are the tool's, or yours, or worked out from yours.
+
+AdCopilot proposes each change first. For a hard stop, set your AI client to ask
+before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run
+mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never
+ask).
 
 ## Sources
 
@@ -185,6 +195,14 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
+
+**0.2.3 (2026-12-18)**
+Text only. Sign in to `li` first: this README, the `setup` command and the
+skills put the LinkedIn connector first, and the `adcopilot` sign-in only for
+the Insight Tag check in Tag Manager or LinkedIn traffic in Google Analytics.
+The plan skill calls `linkedin_get_context` first, and the Google skills say
+they need the `adcopilot` sign-in. The listing no longer carries the older
+approval wording. What the connectors do is unchanged.
 
 **0.2.2 (2026-12-11)**
 Text only, and nothing you use changes. The campaign plan, Insight Tag and
